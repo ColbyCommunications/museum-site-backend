@@ -1097,7 +1097,7 @@ function get_filtered_events( WP_REST_Request $request ) {
 }
 
 add_filter('preview_post_link', function ($link, $post) {
-  $frontend_url = 'http://localhost:3000/'; // Nuxt production or staging URL
+  $frontend_url = 'http://museum.colby.edu/'; // Nuxt production or staging URL
   $secret_token = defined('PLATFORM_VARIABLES') ? PLATFORM_VARIABLES['NUXT_PREVIEW_SECRET'] : '';
   
   // Pass Post ID, post type, and a secret token to verify authenticity
@@ -1123,7 +1123,7 @@ add_action('template_redirect', function () {
       if ($post_id) {
           $redirect_url = sprintf(
               '%s/preview?id=%d&type=%s',
-              untrailingslashit('http://localhost:3000'),
+              untrailingslashit('http://museum.colby.edu'),
               $post_id,
               $post_type
           );
